@@ -1,0 +1,44 @@
+version: "1.0"
+
+ide: QDNET
+failThreshold: 0
+
+profile:
+  path: profile.yaml
+
+dotnet:
+  solution: FluentAssertions.slnx
+  frameworks: "!netstandard2.0;!netstandard2.1"
+
+exclude:
+  - name: ConvertIfStatementToReturnStatement
+  - name: ConvertIfStatementToConditionalTernaryExpression
+  - name: InvertIf
+  - name: SimilarAnonymousTypeNearby
+  - name: UnusedMember.Local
+    paths:
+      - Tests
+  - name: All
+    paths:
+      - Build
+      - Tests/AssemblyA
+      - Tests/AssemblyB
+      - Tests/Benchmarks
+      - Src/FluentAssertions/Polyfill
+  - name: UnusedMember.Global
+  - name: ArrangeTrailingCommaInMultilineLists
+  - name: ArrangeTrailingCommaInSinglelineLists
+  - name: ConvertToLambdaExpression
+  - name: SwitchExpressionHandlesSomeKnownEnumValuesWithExceptionInDefault
+  - name: UnusedMemberInSuper.Global
+  - name: ArrangeAccessorOwnerBody
+  - name: ParameterHidesMember
+  - name: CollectionNeverUpdated.Local
+    paths:
+      - Tests
+  - name: PossibleMultipleEnumeration
+    paths:
+      - Tests
+  - name: FormatStringProblem
+    paths:
+      - Tests
